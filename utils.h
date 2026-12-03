@@ -42,7 +42,21 @@ inline bool operator==(const Index & a, const Index & b)
     return a.row == b.row && a.col == b.col;
 } 
 
+template<>
+struct std::hash<Index>
+{
+    size_t operator()(const Index & x) const
+    {
+        return (x.col << 10) + x.row;
+    }
+};
 
+inline std::ostream & operator << (std::ostream & os, const Index & id)
+{
+    os << "(" << id.row << "," << id.col << ")" << std::endl;
+    return os;
+}
+ 
 template<typename T>
 class Matrix
 {
